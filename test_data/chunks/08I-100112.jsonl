@@ -1,0 +1,1 @@
+{"text": "[Legacy .doc file detected: 08I-100112.doc]\nFor better text extraction, consider converting to .docx format.\nYou can use LibreOffice: libreoffice --headless --convert-to docx '/Users/michaelodell/Development/ercot_crawler/test_data/raw/08I-100112.doc'", "metadata": {"source": "08I-100112.doc", "page": 1}}

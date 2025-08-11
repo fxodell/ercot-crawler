@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  ercot-crawler:
+    build: .
+    container_name: ercot-crawler
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      - ERCOT_OUTPUT_DIR=/app/data
+      - ERCOT_DELAY=1.0
+      - ERCOT_ENABLE_OCR=true
+    command: >
+      ercot-crawler 
+      --out /app/data 
+      --current 
+      --years 2024 2025
+      --delay 1.0
+    restart: unless-stopped
+
+  # Optional: Add a web server to serve results
+  nginx:
+    image: nginx:alpine
+    container_name: ercot-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/usr/share/nginx/html/data:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - ercot-crawler
+    restart: unless-stopped
